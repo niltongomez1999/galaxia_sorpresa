@@ -1,0 +1,114 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: black;
+}
+
+/* Espacio y fondo */
+.space {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Planetas */
+.planet {
+  position: absolute;
+  width: 80px;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+  mix-blend-mode: lighten;
+  animation: float 6s ease-in-out infinite;
+  z-index: 1;
+}
+
+.planet1 { top: 10%; left: 8%; animation-delay: 0s; }
+.planet2 { bottom: 10%; left: 12%; animation-delay: 2s; }
+.planet3 { top: 25%; right: 10%; animation-delay: 4s; }
+
+/* Tierra (planeta que se mueve) */
+.tierra-centro {
+  position: absolute;
+  top: 80%;
+  left: -100px;
+  width: 100px;
+  transition: all 2s ease;
+  z-index: 2;
+}
+
+/* Animación de flotación */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* TOTORO */
+#totoroContainer {
+  position: absolute;
+  top: 60%;
+  left: -120px;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  animation: totoroParte1 5s ease forwards;
+}
+
+.protagonista {
+  width: 100px;
+}
+
+/* Animaciones de movimiento */
+@keyframes totoroParte1 {
+  0% { left: -120px; }
+  100% { left: 45%; }
+}
+
+@keyframes totoroZoomFrontal {
+  0% {
+    left: 45%;
+    top: 60%;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    left: 40%;
+    top: 40%;
+    transform: translate(-50%, -50%) scale(3);
+  }
+}
+
+
+/* Mensajes */
+.mensaje {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 12px;
+  font-size: 1.2em;
+  opacity: 0;
+  transition: opacity 1s ease;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.mostrar {
+  opacity: 1;
+  display: block;
+}
+
+.oculto {
+  display: none;
+}
